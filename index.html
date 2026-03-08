@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pikamont Electrical — Your Neighborhood Electricians</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #fff;
+      color: #1a1a2e;
+      overflow-x: hidden;
+    }
+
+    :root {
+      --yellow: #FFD700;
+      --yellow-dark: #e6c000;
+      --charcoal: #1a1a2e;
+      --charcoal-mid: #16213e;
+      --red: #e63946;
+      --white: #ffffff;
+      --gray: #f5f5f7;
+      --text-muted: #6b7280;
+      --shadow: 0 4px 24px rgba(0,0,0,0.10);
+      --shadow-lg: 0 12px 48px rgba(0,0,0,0.16);
+      --radius: 14px;
+      --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    @keyframes pulseGlow {
+      0%,100% { box-shadow: 0 0 0 0 rgba(255,215,0,0.45); }
+      50%      { box-shadow: 0 0 0 14px rgba(255,215,0,0); }
+    }
+    @keyframes boltFlicker {
+      0%,100% { opacity: 1; }
+      50%      { opacity: 0.55; }
+    }
+    @keyframes slideDown {
+      from { opacity:0; transform:translateY(-12px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.10s; }
+    .reveal-delay-2 { transition-delay: 0.20s; }
+    .reveal-delay-3 { transition-delay: 0.30s; }
+    .reveal-delay-4 { transition-delay: 0.40s; }
+
+    /* TOP BAR */
+    .top-bar {
+      background: var(--charcoal);
+      color: var(--white);
+      font-size: 0.775rem;
+      font-weight: 500;
+      letter-spacing: 0.025em;
+      padding: 9px 0;
+      border-bottom: 2px solid var(--yellow);
+    }
+    .top-bar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .top-phone {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--yellow);
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+    .top-phone:hover { color: #fff; }
+    .top-badges { display:flex; align-items:center; gap:20px; }
+    .top-badge { display:flex; align-items:center; gap:5px; color:rgba(255,255,255,0.80); }
+
+    /* NAVBAR */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--white);
+      border-bottom: 3px solid var(--yellow);
+      transition: box-shadow var(--transition);
+    }
+    .navbar.scrolled { box-shadow: 0 6px 32px rgba(0,0,0,0.14); }
+    .nav-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+    }
+    .logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+    .logo-svg { width:46px; height:46px; flex-shrink:0; }
+    .logo-wordmark {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.1rem;
+      color: var(--charcoal);
+      letter-spacing: 0.06em;
+      line-height: 1;
+    }
+    .logo-wordmark em { font-style:normal; color:var(--yellow); }
+    .nav-links { display:flex; align-items:center; gap:30px; list-style:none; }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.91rem;
+      color: var(--charcoal);
+      letter-spacing: 0.02em;
+      position: relative;
+      padding-bottom: 4px;
+      transition: color var(--transition);
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom:0; left:0;
+      width:0; height:2px;
+      background: var(--yellow);
+      transition: width var(--transition);
+    }
+    .nav-links a:hover::after,
+    .nav-links a.active::after { width:100%; }
+    .nav-cta {
+      background: var(--yellow) !important;
+      color: var(--charcoal) !important;
+      padding: 11px 24px !important;
+      border-radius: 7px !important;
+      font-weight: 700 !important;
+      transition: background var(--transition), transform var(--transition) !important;
+    }
+    .nav-cta::after { display:none !important; }
+    .nav-cta:hover { background: var(--yellow-dark) !important; transform:translateY(-1px); }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 26px; height: 2.5px;
+      background: var(--charcoal);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+    .nav-mobile { display:none; background:var(--charcoal); padding:20px 24px; }
+    .nav-mobile.open { display:block; animation:slideDown 0.28s ease; }
+    .nav-mobile a {
+      display:block; color:var(--white); text-decoration:none;
+      font-weight:600; font-size:1.05rem;
+      padding:13px 0; border-bottom:1px solid rgba(255,255,255,0.08);
+      transition:color var(--transition);
+    }
+    .nav-mobile a:hover, .nav-mobile a.active { color:var(--yellow); }
+    .nav-mobile a:last-child { border-bottom:none; }
+
+    /* HERO */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      background: var(--charcoal);
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .hero-bg { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+    .hero-bg::before {
+      content:'';
+      position:absolute; top:-30%; right:-8%; width:65%; height:160%;
+      background:linear-gradient(148deg, transparent 38%, rgba(255,215,0,0.055) 38%, rgba(255,215,0,0.055) 62%, transparent 62%);
+      transform:skewX(-8deg);
+    }
+    .hero-bg::after {
+      content:'';
+      position:absolute; bottom:0; left:0; width:100%; height:40%;
+      background:linear-gradient(to top, rgba(0,0,0,0.35), transparent);
+    }
+    .hero-bolt {
+      position:absolute; right:3%; top:50%; transform:translateY(-50%);
+      width:min(380px,38vw); opacity:0.06;
+      animation:boltFlicker 4s ease-in-out infinite; pointer-events:none;
+    }
+    .hero-content { position:relative; z-index:2; max-width:1240px; margin:0 auto; padding:100px 24px 80px; }
+    .hero-eyebrow {
+      display:inline-flex; align-items:center; gap:8px;
+      background:rgba(255,215,0,0.10); border:1px solid rgba(255,215,0,0.28);
+      color:var(--yellow); font-size:0.75rem; font-weight:700;
+      letter-spacing:0.14em; text-transform:uppercase;
+      padding:7px 16px; border-radius:100px; margin-bottom:28px;
+    }
+    .hero-h1 {
+      font-family:'Bebas Neue',sans-serif;
+      font-size:clamp(3.8rem,8.5vw,7.5rem);
+      line-height:0.93; color:var(--white); letter-spacing:0.02em; margin-bottom:28px;
+    }
+    .hero-h1 em { font-style:normal; color:var(--yellow); }
+    .hero-sub {
+      font-size:clamp(1rem,1.8vw,1.18rem); color:rgba(255,255,255,0.68);
+      max-width:520px; line-height:1.72; margin-bottom:44px;
+    }
+    .hero-btns { display:flex; gap:16px; flex-wrap:wrap; }
+    .btn-hero-primary {
+      display:inline-flex; align-items:center; gap:9px;
+      background:var(--yellow); color:var(--charcoal);
+      font-weight:700; font-size:1rem; padding:17px 34px;
+      border-radius:8px; text-decoration:none; border:none; cursor:pointer;
+      transition:background var(--transition),transform var(--transition),box-shadow var(--transition);
+      animation:pulseGlow 2.8s infinite;
+    }
+    .btn-hero-primary:hover { background:var(--yellow-dark); transform:translateY(-2px); box-shadow:0 10px 28px rgba(255,215,0,0.38); }
+    .btn-hero-secondary {
+      display:inline-flex; align-items:center; gap:9px;
+      background:transparent; color:var(--white);
+      font-weight:700; font-size:1rem; padding:17px 34px;
+      border-radius:8px; text-decoration:none; border:2px solid rgba(255,255,255,0.28); cursor:pointer;
+      transition:border-color var(--transition),background var(--transition),transform var(--transition);
+    }
+    .btn-hero-secondary:hover { border-color:var(--yellow); background:rgba(255,215,0,0.07); transform:translateY(-2px); }
+    .hero-stats {
+      display:flex; gap:40px; margin-top:60px;
+      padding-top:40px; border-top:1px solid rgba(255,255,255,0.10); flex-wrap:wrap;
+    }
+    .hero-stat { color:rgba(255,255,255,0.75); }
+    .hero-stat strong {
+      display:block; font-family:'Bebas Neue',sans-serif;
+      font-size:2.4rem; color:var(--yellow); line-height:1; letter-spacing:0.04em;
+    }
+    .hero-stat span { font-size:0.78rem; text-transform:uppercase; letter-spacing:0.08em; }
+
+    /* SPECIALS STRIP */
+    .specials-strip {
+      background:var(--red); color:#fff; text-align:center;
+      padding:14px 24px; font-size:0.95rem; font-weight:600; letter-spacing:0.015em;
+    }
+    .specials-strip strong { color:var(--yellow); }
+    .specials-strip a { color:#fff; font-weight:700; text-decoration:underline; }
+
+    /* SHARED */
+    .section { padding:100px 0; }
+    .section-alt { background:var(--gray); }
+    .section-dark { background:var(--charcoal); }
+    .container { max-width:1240px; margin:0 auto; padding:0 24px; }
+    .section-label {
+      display:inline-block; font-size:0.72rem; font-weight:700;
+      letter-spacing:0.16em; text-transform:uppercase; color:var(--yellow); margin-bottom:10px;
+    }
+    .section-title {
+      font-family:'Bebas Neue',sans-serif;
+      font-size:clamp(2.4rem,4.5vw,3.6rem);
+      letter-spacing:0.03em; line-height:1.02; margin-bottom:16px;
+    }
+    .section-sub {
+      font-size:1.02rem; color:var(--text-muted);
+      max-width:540px; line-height:1.72; margin-bottom:56px;
+    }
+
+    /* REQUEST FORM */
+    #request { padding:80px 0; background:linear-gradient(135deg,var(--charcoal) 0%,#0f1d3a 100%); }
+    .form-card {
+      background:var(--white); border-radius:20px; padding:60px 52px;
+      box-shadow:0 32px 90px rgba(0,0,0,0.32);
+      max-width:880px; margin:0 auto; position:relative; overflow:hidden;
+    }
+    .form-card::before {
+      content:''; position:absolute; top:0; left:0; right:0; height:5px;
+      background:linear-gradient(90deg,var(--yellow) 0%,var(--red) 50%,var(--yellow) 100%);
+    }
+    .form-head { text-align:center; margin-bottom:36px; }
+    .form-head .section-label { display:block; }
+    .form-head .section-title { margin-bottom:8px; }
+    .form-tagline { color:var(--text-muted); font-size:1rem; }
+    .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+    .form-group { display:flex; flex-direction:column; gap:6px; }
+    .form-group.full { grid-column:1/-1; }
+    .form-group label {
+      font-size:0.78rem; font-weight:700;
+      letter-spacing:0.07em; text-transform:uppercase; color:var(--charcoal);
+    }
+    .form-group input, .form-group textarea {
+      width:100%; padding:14px 18px; border:2px solid #e5e7eb; border-radius:8px;
+      font-family:'DM Sans',sans-serif; font-size:0.95rem; color:var(--charcoal);
+      background:#fff; outline:none;
+      transition:border-color var(--transition),box-shadow var(--transition);
+    }
+    .form-group input:focus, .form-group textarea:focus {
+      border-color:var(--yellow); box-shadow:0 0 0 3px rgba(255,215,0,0.14);
+    }
+    .form-group textarea { resize:vertical; min-height:112px; }
+    .btn-submit {
+      width:100%; padding:19px; background:var(--charcoal); color:var(--yellow);
+      font-family:'Bebas Neue',sans-serif; font-size:1.35rem; letter-spacing:0.12em;
+      border:none; border-radius:8px; cursor:pointer; margin-top:4px;
+      display:flex; align-items:center; justify-content:center; gap:10px;
+      transition:background var(--transition),color var(--transition),transform var(--transition);
+    }
+    .btn-submit:hover { background:var(--yellow); color:var(--charcoal); transform:translateY(-2px); }
+
+    /* HOW CAN WE HELP */
+    #help { padding:100px 0; }
+    .help-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
+    .help-card {
+      background:var(--white); border:2px solid #ebebeb; border-radius:var(--radius);
+      padding:44px 34px; text-align:center; position:relative; overflow:hidden;
+      transition:border-color var(--transition),transform var(--transition),box-shadow var(--transition);
+    }
+    .help-card::after {
+      content:''; position:absolute; top:0; left:0; right:0; height:4px;
+      background:var(--yellow); transform:scaleX(0); transform-origin:left;
+      transition:transform var(--transition);
+    }
+    .help-card:hover { border-color:var(--yellow); transform:translateY(-7px); box-shadow:var(--shadow-lg); }
+    .help-card:hover::after { transform:scaleX(1); }
+    .help-icon {
+      width:74px; height:74px; background:var(--charcoal); border-radius:50%;
+      display:flex; align-items:center; justify-content:center;
+      margin:0 auto 24px; font-size:1.9rem; transition:background var(--transition);
+    }
+    .help-card:hover .help-icon { background:var(--yellow); }
+    .help-card h3 { font-family:'Bebas Neue',sans-serif; font-size:1.65rem; letter-spacing:0.05em; margin-bottom:12px; }
+    .help-card p { color:var(--text-muted); line-height:1.68; font-size:0.92rem; margin-bottom:26px; }
+    .btn-outline {
+      display:inline-flex; align-items:center; gap:6px;
+      border:2px solid var(--charcoal); color:var(--charcoal);
+      font-weight:700; font-size:0.87rem; padding:11px 24px; border-radius:7px; text-decoration:none;
+      transition:background var(--transition),color var(--transition);
+    }
+    .btn-outline:hover { background:var(--charcoal); color:var(--yellow); }
+
+    /* SERVICES GRID */
+    #services { padding:100px 0; background:var(--gray); }
+    .services-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(215px,1fr)); gap:22px; }
+    .service-card {
+      background:var(--white); border-radius:var(--radius); padding:34px 26px;
+      text-align:center; border:2px solid transparent;
+      transition:border-color var(--transition),transform var(--transition),box-shadow var(--transition);
+    }
+    .service-card:hover { border-color:var(--yellow); transform:translateY(-5px); box-shadow:var(--shadow); }
+    .service-emoji { font-size:2.6rem; display:block; margin-bottom:16px; line-height:1; }
+    .service-card h3 { font-family:'Bebas Neue',sans-serif; font-size:1.22rem; letter-spacing:0.04em; margin-bottom:8px; }
+    .service-card p { font-size:0.84rem; color:var(--text-muted); line-height:1.62; }
+
+    /* ABOUT */
+    #about { padding:100px 0; }
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+    .about-visual { display:flex; align-items:center; justify-content:center; position:relative; }
+    .about-circle {
+      width:380px; height:380px; border-radius:50%;
+      background:radial-gradient(circle at 38% 38%,#FFE040 0%,#FFD700 55%,#c9a800 100%);
+      display:flex; align-items:center; justify-content:center;
+      box-shadow:0 28px 80px rgba(255,215,0,0.28);
+    }
+    .about-big-icon { font-size:9rem; line-height:1; filter:drop-shadow(0 4px 16px rgba(0,0,0,0.14)); }
+    .about-badge {
+      position:absolute; bottom:24px; right:-12px;
+      background:var(--charcoal); color:var(--white);
+      padding:18px 22px; border-radius:14px; text-align:center; box-shadow:var(--shadow-lg);
+    }
+    .about-badge strong { font-family:'Bebas Neue',sans-serif; font-size:2.1rem; color:var(--yellow); display:block; line-height:1; }
+    .about-badge span { font-size:0.72rem; text-transform:uppercase; letter-spacing:0.07em; opacity:0.65; }
+    .about-list { list-style:none; margin:24px 0 36px; }
+    .about-list li {
+      display:flex; align-items:center; gap:12px;
+      padding:11px 0; font-size:0.95rem; font-weight:500;
+      border-bottom:1px solid #f0f0f0;
+    }
+    .about-list li:last-child { border-bottom:none; }
+    .check-icon {
+      width:22px; height:22px; background:var(--yellow); border-radius:50%;
+      display:flex; align-items:center; justify-content:center; flex-shrink:0;
+    }
+
+    /* WHY CHOOSE US */
+    #why { background:var(--charcoal); padding:88px 0; position:relative; overflow:hidden; }
+    #why::before {
+      content:''; position:absolute; inset:0;
+      background:repeating-linear-gradient(45deg,transparent,transparent 64px,rgba(255,215,0,0.018) 64px,rgba(255,215,0,0.018) 65px);
+    }
+    .why-top { text-align:center; margin-bottom:56px; }
+    .why-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:2px; }
+    .why-item {
+      text-align:center; padding:52px 28px;
+      background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.055);
+      transition:background var(--transition),transform var(--transition);
+    }
+    .why-item:hover { background:rgba(255,215,0,0.075); transform:translateY(-4px); }
+    .why-icon-wrap { font-size:2.5rem; margin-bottom:16px; display:block; }
+    .why-number { font-family:'Bebas Neue',sans-serif; font-size:3.2rem; color:var(--yellow); line-height:1; margin-bottom:8px; }
+    .why-label { font-size:0.84rem; font-weight:600; color:rgba(255,255,255,0.65); letter-spacing:0.06em; text-transform:uppercase; }
+
+    /* TESTIMONIALS */
+    #testimonials { padding:100px 0; }
+    .testimonials-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
+    .test-card {
+      background:var(--gray); border-radius:var(--radius); padding:38px 34px;
+      border:2px solid transparent;
+      transition:border-color var(--transition),transform var(--transition),box-shadow var(--transition);
+    }
+    .test-card:hover { border-color:var(--yellow); transform:translateY(-4px); box-shadow:var(--shadow); }
+    .quote-glyph { font-family:'Bebas Neue',sans-serif; font-size:5.5rem; color:var(--yellow); line-height:0.65; display:block; margin-bottom:16px; opacity:0.55; }
+    .stars { color:var(--yellow); font-size:1.05rem; letter-spacing:2px; margin-bottom:16px; display:block; }
+    .test-card blockquote { font-size:0.94rem; line-height:1.76; color:#374151; margin-bottom:26px; }
+    .test-author { display:flex; align-items:center; gap:12px; }
+    .t-avatar {
+      width:46px; height:46px; border-radius:50%; background:var(--charcoal);
+      display:flex; align-items:center; justify-content:center;
+      font-family:'Bebas Neue',sans-serif; font-size:1.1rem; color:var(--yellow); flex-shrink:0;
+    }
+    .t-info strong { display:block; font-weight:700; font-size:0.9rem; }
+    .t-info span   { font-size:0.77rem; color:var(--text-muted); }
+
+    /* SERVICE AREAS */
+    #areas { padding:100px 0; background:var(--gray); }
+    .areas-head { margin-bottom:48px; }
+    .areas-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(164px,1fr)); gap:14px; }
+    .area-chip {
+      display:flex; align-items:center; gap:8px;
+      background:var(--white); border:2px solid #e5e7eb; border-radius:8px;
+      padding:14px 18px; font-weight:600; font-size:0.87rem; color:var(--charcoal); cursor:default;
+      transition:border-color var(--transition),background var(--transition),color var(--transition),transform var(--transition);
+    }
+    .area-chip::before { content:'⚡'; font-size:0.88rem; }
+    .area-chip:hover { border-color:var(--yellow); background:var(--charcoal); color:var(--yellow); transform:translateY(-2px); }
+
+    /* FOOTER */
+    #contact { background:#0c0c1a; color:var(--white); padding:84px 0 0; }
+    .footer-grid {
+      display:grid; grid-template-columns:2fr 1fr 1fr 1.6fr; gap:52px;
+      padding-bottom:60px; border-bottom:1px solid rgba(255,255,255,0.07);
+    }
+    .footer-logo { display:flex; align-items:center; gap:10px; text-decoration:none; margin-bottom:22px; }
+    .footer-logo .logo-wordmark { color:var(--white); }
+    .footer-desc { color:rgba(255,255,255,0.5); font-size:0.88rem; line-height:1.72; margin-bottom:26px; }
+    .footer-social { display:flex; gap:11px; }
+    .social-btn {
+      width:38px; height:38px; border-radius:8px;
+      background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.10);
+      display:flex; align-items:center; justify-content:center;
+      color:rgba(255,255,255,0.55); text-decoration:none;
+      transition:background var(--transition),color var(--transition),border-color var(--transition);
+    }
+    .social-btn:hover { background:var(--yellow); color:var(--charcoal); border-color:var(--yellow); }
+    .fcol h4 { font-family:'Bebas Neue',sans-serif; font-size:1.05rem; letter-spacing:0.12em; color:var(--yellow); margin-bottom:22px; }
+    .fcol ul { list-style:none; }
+    .fcol ul li { margin-bottom:10px; }
+    .fcol ul a { color:rgba(255,255,255,0.50); text-decoration:none; font-size:0.88rem; transition:color var(--transition); }
+    .fcol ul a:hover { color:var(--yellow); }
+    .contact-list { list-style:none; }
+    .contact-list li { display:flex; align-items:flex-start; gap:10px; margin-bottom:16px; color:rgba(255,255,255,0.50); font-size:0.88rem; line-height:1.55; }
+    .contact-list li svg { color:var(--yellow); flex-shrink:0; margin-top:1px; }
+    .contact-list a { color:rgba(255,255,255,0.50); text-decoration:none; transition:color var(--transition); }
+    .contact-list a:hover { color:var(--yellow); }
+    .footer-bottom {
+      display:flex; align-items:center; justify-content:space-between;
+      padding:26px 0; font-size:0.80rem; color:rgba(255,255,255,0.30); flex-wrap:wrap; gap:12px;
+    }
+    .footer-bottom a { color:rgba(255,255,255,0.30); text-decoration:none; transition:color var(--transition); }
+    .footer-bottom a:hover { color:var(--yellow); }
+    .footer-links-row { display:flex; gap:22px; }
+
+    /* SCROLL TO TOP */
+    .scroll-top {
+      position:fixed; bottom:28px; right:28px;
+      width:50px; height:50px; background:var(--yellow); color:var(--charcoal);
+      border:none; border-radius:50%; cursor:pointer;
+      display:flex; align-items:center; justify-content:center;
+      box-shadow:var(--shadow-lg); opacity:0; transform:translateY(20px);
+      transition:opacity var(--transition),transform var(--transition),background var(--transition);
+      z-index:999;
+    }
+    .scroll-top.visible { opacity:1; transform:translateY(0); }
+    .scroll-top:hover { background:var(--charcoal); color:var(--yellow); }
+
+    /* RESPONSIVE */
+    @media (max-width:1080px) {
+      .footer-grid { grid-template-columns:1fr 1fr; }
+      .why-grid { grid-template-columns:repeat(2,1fr); }
+    }
+    @media (max-width:820px) {
+      .nav-links { display:none; }
+      .hamburger { display:flex; }
+      .form-grid { grid-template-columns:1fr; }
+      .form-group.full { grid-column:1; }
+      .form-card { padding:36px 26px; }
+      .help-grid { grid-template-columns:1fr; }
+      .testimonials-grid { grid-template-columns:1fr; }
+      .about-grid { grid-template-columns:1fr; }
+      .about-visual { display:none; }
+      .section { padding:68px 0; }
+      .top-badges { display:none; }
+      .footer-grid { grid-template-columns:1fr; gap:32px; }
+      .footer-bottom { flex-direction:column; align-items:flex-start; }
+    }
+    @media (max-width:520px) {
+      .why-grid { grid-template-columns:1fr 1fr; }
+      .hero-btns { flex-direction:column; }
+      .btn-hero-primary, .btn-hero-secondary { justify-content:center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div class="top-bar-inner">
+    <a href="tel:+15551234567" class="top-phone">
+      <svg width="15" height="15" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.58.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.29 21 3 13.71 3 4.5c0-.55.45-1 1-1H7.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.24 1.01L6.6 10.8z"/></svg>
+      (555) 123-4567
+    </a>
+    <div class="top-badges">
+      <span class="top-badge">
+        <svg width="13" height="13" fill="none" viewBox="0 0 24 24"><path stroke="#FFD700" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        24/7 Emergency Service
+      </span>
+      <span class="top-badge">
+        <svg width="13" height="13" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="#FFD700" stroke-width="2"/><path stroke="#FFD700" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6l4 2"/></svg>
+        Same-Day Service
+      </span>
+      <span class="top-badge">
+        <svg width="13" height="13" fill="#FFD700" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        5-Star Rated
+      </span>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="#hero" class="logo">
+      <svg class="logo-svg" viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M9 19 L7 5 L16 14 Z" fill="#FFD700"/>
+        <path d="M9.5 18.5 L8 8 L14 14 Z" fill="#2a1a00" opacity="0.45"/>
+        <path d="M37 19 L39 5 L30 14 Z" fill="#FFD700"/>
+        <path d="M36.5 18.5 L38 8 L32 14 Z" fill="#2a1a00" opacity="0.45"/>
+        <ellipse cx="23" cy="28" rx="17" ry="16" fill="#FFD700"/>
+        <circle cx="16.5" cy="24.5" r="3.4" fill="#1a1a2e"/>
+        <circle cx="29.5" cy="24.5" r="3.4" fill="#1a1a2e"/>
+        <circle cx="17.8" cy="23.2" r="1.1" fill="white"/>
+        <circle cx="30.8" cy="23.2" r="1.1" fill="white"/>
+        <circle cx="10.5" cy="30.5" r="3.8" fill="#e63946" opacity="0.60"/>
+        <circle cx="35.5" cy="30.5" r="3.8" fill="#e63946" opacity="0.60"/>
+        <ellipse cx="23" cy="29" rx="1.6" ry="1.1" fill="#2a1a00" opacity="0.35"/>
+        <path d="M19 32.5 Q23 37 27 32.5" stroke="#2a1a00" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0.55"/>
+        <path d="M40 34 L43 29 L41 29 L44 24" stroke="#FFD700" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="logo-wordmark">PIKA<em>MONT</em></div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#areas">Service Areas</a></li>
+      <li><a href="#contact" class="nav-cta">Call Now ⚡</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="nav-mobile" id="navMobile">
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#areas">Service Areas</a>
+    <a href="#contact">Contact</a>
+    <a href="tel:+15551234567">⚡ (555) 123-4567</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <svg class="hero-bolt" viewBox="0 0 200 420" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M125 8 L42 218 L96 218 L18 412 L210 162 L138 162 L210 8 Z" fill="#FFD700"/>
+  </svg>
+  <div class="hero-content container">
+    <div class="hero-eyebrow reveal">
+      <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path stroke="#FFD700" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      Licensed &amp; Insured Electricians
+    </div>
+    <h1 class="hero-h1 reveal reveal-delay-1">
+      Your<br><em>Neighborhood</em><br>Electricians
+    </h1>
+    <p class="hero-sub reveal reveal-delay-2">
+      From panel upgrades to smart home wiring — Pikamont delivers fast, safe, and fully licensed electrical services. We don't just fix wires. We power your world.
+    </p>
+    <div class="hero-btns reveal reveal-delay-3">
+      <a href="tel:+15551234567" class="btn-hero-primary">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.58.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.29 21 3 13.71 3 4.5c0-.55.45-1 1-1H7.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.24 1.01L6.6 10.8z"/></svg>
+        Call Now
+      </a>
+      <a href="#request" class="btn-hero-secondary">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2" stroke="currentColor" stroke-width="2"/><line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="2" x2="8" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" stroke-width="2"/></svg>
+        Schedule Service
+      </a>
+    </div>
+    <div class="hero-stats reveal reveal-delay-4">
+      <div class="hero-stat"><strong>3,000+</strong><span>5-Star Reviews</span></div>
+      <div class="hero-stat"><strong>15+</strong><span>Years Experience</span></div>
+      <div class="hero-stat"><strong>24/7</strong><span>Emergency Service</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECIALS STRIP -->
+<div class="specials-strip">
+  ⚡ LIMITED OFFER — <strong>$50 OFF</strong> any service over $300. Mention code <strong>PIKAMONT50</strong> when you call.
+  &nbsp;&nbsp;|&nbsp;&nbsp;
+  <a href="tel:+15551234567">(555) 123-4567</a>
+</div>
+
+<!-- REQUEST SERVICE FORM -->
+<section id="request">
+  <div class="container">
+    <div class="form-card reveal">
+      <div class="form-head">
+        <span class="section-label">Get In Touch</span>
+        <h2 class="section-title">Request Service Today</h2>
+        <p class="form-tagline">Fill out the form and we'll respond within the hour.</p>
+      </div>
+      <form onsubmit="handleSubmit(event)">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="fname">Full Name</label>
+            <input type="text" id="fname" placeholder="Jane Smith" required />
+          </div>
+          <div class="form-group">
+            <label for="femail">Email Address</label>
+            <input type="email" id="femail" placeholder="jane@email.com" required />
+          </div>
+          <div class="form-group">
+            <label for="fphone">Phone Number</label>
+            <input type="tel" id="fphone" placeholder="(555) 000-0000" required />
+          </div>
+          <div class="form-group">
+            <label for="fzip">Zip Code</label>
+            <input type="text" id="fzip" placeholder="90210" required />
+          </div>
+          <div class="form-group full">
+            <label for="fdesc">Project Description</label>
+            <textarea id="fdesc" placeholder="Describe what electrical work you need…" required></textarea>
+          </div>
+          <div class="form-group full">
+            <button type="submit" class="btn-submit">
+              <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              Send My Request
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- HOW CAN WE HELP -->
+<section id="help" class="section">
+  <div class="container">
+    <div style="text-align:center;max-width:580px;margin:0 auto 60px;">
+      <span class="section-label reveal">What We Offer</span>
+      <h2 class="section-title reveal reveal-delay-1">How Can We Help?</h2>
+      <p class="section-sub reveal reveal-delay-2" style="margin:0 auto;">Whatever your electrical need, Pikamont has the expertise, the speed, and the spark to get it done right.</p>
+    </div>
+    <div class="help-grid">
+      <div class="help-card reveal reveal-delay-1">
+        <div class="help-icon">⚡</div>
+        <h3>Our Services</h3>
+        <p>From simple repairs to full-home rewiring, our licensed electricians handle every job with precision and care. No job too big or small.</p>
+        <a href="#services" class="btn-outline">View Services →</a>
+      </div>
+      <div class="help-card reveal reveal-delay-2">
+        <div class="help-icon">🎟️</div>
+        <h3>Specials &amp; Coupons</h3>
+        <p>Save big with our current promotions. Get $50 off your first service, or bundle multiple jobs for extra discounts. Licensed quality, honest pricing.</p>
+        <a href="#request" class="btn-outline">Claim Offer →</a>
+      </div>
+      <div class="help-card reveal reveal-delay-3">
+        <div class="help-icon">📞</div>
+        <h3>Contact Us</h3>
+        <p>Available 24/7 for emergencies. Reach us by phone, email, or schedule online. Same-day service available in most areas.</p>
+        <a href="#contact" class="btn-outline">Get In Touch →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES GRID -->
+<section id="services" class="section-alt section">
+  <div class="container">
+    <span class="section-label reveal">What We Do</span>
+    <h2 class="section-title reveal reveal-delay-1">Our Services</h2>
+    <p class="section-sub reveal reveal-delay-2">Expert electrical solutions for residential and commercial properties. Every service is backed by our satisfaction guarantee.</p>
+    <div class="services-grid">
+      <div class="service-card reveal reveal-delay-1">
+        <span class="service-emoji">🏠</span>
+        <h3>Smart Home Electrical</h3>
+        <p>Smart lighting, automated systems, and connected home installations by certified pros.</p>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <span class="service-emoji">🔌</span>
+        <h3>Electrical Installation</h3>
+        <p>New circuits, outlets, switches, and fixtures for new builds or home additions.</p>
+      </div>
+      <div class="service-card reveal reveal-delay-3">
+        <span class="service-emoji">⚙️</span>
+        <h3>Panel Upgrade</h3>
+        <p>Modernize your electrical panel to handle today's power demands safely and efficiently.</p>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-emoji">🏗️</span>
+        <h3>Electrical Remodeling</h3>
+        <p>Complete electrical upgrades for kitchen, bath, and whole-home renovation projects.</p>
+      </div>
+      <div class="service-card reveal reveal-delay-1">
+        <span class="service-emoji">🔧</span>
+        <h3>Electrical Repairs</h3>
+        <p>Fast fixes for tripping breakers, faulty wiring, dead outlets, and dimmer issues.</p>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <span class="service-emoji">🏡</span>
+        <h3>Home Rewiring</h3>
+        <p>Full rewiring for older homes to bring them up to modern safety codes and standards.</p>
+      </div>
+      <div class="service-card reveal reveal-delay-3">
+        <span class="service-emoji">💨</span>
+        <h3>Ceiling Fans</h3>
+        <p>Installation and repair of ceiling fans, including new wiring and dimmer controls.</p>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-emoji">🚗</span>
+        <h3>EV Chargers</h3>
+        <p>Level 2 home EV charger installation for all major electric vehicle brands.</p>
+      </div>
+      <div class="service-card reveal reveal-delay-1">
+        <span class="service-emoji">🛡️</span>
+        <h3>GFCI Outlets</h3>
+        <p>Safety outlet installation for kitchens, bathrooms, garages, and outdoor areas.</p>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <span class="service-emoji">💡</span>
+        <h3>Security Lighting</h3>
+        <p>Motion-sensor and security lighting systems to protect your property round the clock.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+  <div class="container">
+    <div class="about-grid">
+      <div>
+        <span class="section-label reveal">Who We Are</span>
+        <h2 class="section-title reveal reveal-delay-1">Powering Homes &amp;<br>Businesses Since 2009</h2>
+        <p style="color:var(--text-muted);line-height:1.76;margin-bottom:14px;" class="reveal reveal-delay-2">
+          Pikamont was founded on a simple idea: electrical work should be done right, fast, and without the runaround. Our team of licensed, background-checked electricians brings big-company reliability with the warmth of a neighborhood contractor.
+        </p>
+        <p style="color:var(--text-muted);line-height:1.76;" class="reveal reveal-delay-3">
+          We serve homeowners, landlords, and small businesses across the greater metro area — and we answer the phone at 2am when your power goes out.
+        </p>
+        <ul class="about-list reveal reveal-delay-3">
+          <li>
+            <span class="check-icon"><svg width="11" height="11" fill="none" viewBox="0 0 24 24"><path stroke="#1a1a2e" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" d="M5 13l4 4L19 7"/></svg></span>
+            State-licensed master electricians on every job
+          </li>
+          <li>
+            <span class="check-icon"><svg width="11" height="11" fill="none" viewBox="0 0 24 24"><path stroke="#1a1a2e" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" d="M5 13l4 4L19 7"/></svg></span>
+            Fully insured — $2M liability coverage
+          </li>
+          <li>
+            <span class="check-icon"><svg width="11" height="11" fill="none" viewBox="0 0 24 24"><path stroke="#1a1a2e" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" d="M5 13l4 4L19 7"/></svg></span>
+            Upfront pricing, no hidden fees
+          </li>
+          <li>
+            <span class="check-icon"><svg width="11" height="11" fill="none" viewBox="0 0 24 24"><path stroke="#1a1a2e" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" d="M5 13l4 4L19 7"/></svg></span>
+            Background-checked technicians
+          </li>
+          <li>
+            <span class="check-icon"><svg width="11" height="11" fill="none" viewBox="0 0 24 24"><path stroke="#1a1a2e" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" d="M5 13l4 4L19 7"/></svg></span>
+            100% satisfaction guarantee
+          </li>
+        </ul>
+        <a href="#request" class="btn-hero-primary reveal reveal-delay-4" style="display:inline-flex;text-decoration:none;">
+          Schedule a Free Estimate
+        </a>
+      </div>
+      <div class="about-visual reveal reveal-delay-2">
+        <div class="about-circle">
+          <span class="about-big-icon">⚡</span>
+        </div>
+        <div class="about-badge">
+          <strong>15+</strong>
+          <span>Years in Business</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section id="why" class="section-dark section">
+  <div class="container">
+    <div class="why-top">
+      <span class="section-label reveal">Our Commitment</span>
+      <h2 class="section-title reveal reveal-delay-1" style="color:var(--white);">Why Choose Pikamont?</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-item reveal reveal-delay-1">
+        <span class="why-icon-wrap">⭐</span>
+        <div class="why-number">3,000+</div>
+        <div class="why-label">5-Star Reviews</div>
+      </div>
+      <div class="why-item reveal reveal-delay-2">
+        <span class="why-icon-wrap">🛡️</span>
+        <div class="why-number">100%</div>
+        <div class="why-label">Licensed &amp; Insured</div>
+      </div>
+      <div class="why-item reveal reveal-delay-3">
+        <span class="why-icon-wrap">⚡</span>
+        <div class="why-number">Same</div>
+        <div class="why-label">Day Service</div>
+      </div>
+      <div class="why-item reveal reveal-delay-4">
+        <span class="why-icon-wrap">🌙</span>
+        <div class="why-number">24/7</div>
+        <div class="why-label">Emergency Service</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="section">
+  <div class="container">
+    <div style="text-align:center;max-width:580px;margin:0 auto 60px;">
+      <span class="section-label reveal">Real Reviews</span>
+      <h2 class="section-title reveal reveal-delay-1">What Our Customers Say</h2>
+      <p class="section-sub reveal reveal-delay-2" style="margin:0 auto;">We let the work — and our customers — speak for us.</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="test-card reveal reveal-delay-1">
+        <span class="quote-glyph">"</span>
+        <span class="stars">★★★★★</span>
+        <blockquote>Pikamont came out the same day my panel started sparking. Professional, explained everything clearly, and had it fixed in under 3 hours. I won't call anyone else ever again!</blockquote>
+        <div class="test-author">
+          <div class="t-avatar">MR</div>
+          <div class="t-info">
+            <strong>Maria Rodriguez</strong>
+            <span>Homeowner · Lakewood Heights</span>
+          </div>
+        </div>
+      </div>
+      <div class="test-card reveal reveal-delay-2">
+        <span class="quote-glyph">"</span>
+        <span class="stars">★★★★★</span>
+        <blockquote>Had them install a Level 2 EV charger and upgrade my panel. Fair price, clean work, and they even helped me apply for the tax credit. Genuinely impressed.</blockquote>
+        <div class="test-author">
+          <div class="t-avatar">DK</div>
+          <div class="t-info">
+            <strong>Derek Kim</strong>
+            <span>Homeowner · Maplewood</span>
+          </div>
+        </div>
+      </div>
+      <div class="test-card reveal reveal-delay-3">
+        <span class="quote-glyph">"</span>
+        <span class="stars">★★★★★</span>
+        <blockquote>We use Pikamont for all our rental properties. Reliable, on time, always up to code. Best electrical contractor we've ever hired — no competition.</blockquote>
+        <div class="test-author">
+          <div class="t-avatar">ST</div>
+          <div class="t-info">
+            <strong>Sarah Thompson</strong>
+            <span>Property Manager · Downtown</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE AREAS -->
+<section id="areas" class="section section-alt">
+  <div class="container">
+    <div class="areas-head">
+      <span class="section-label reveal">Coverage</span>
+      <h2 class="section-title reveal reveal-delay-1">Service Areas</h2>
+      <p class="section-sub reveal reveal-delay-2">Pikamont serves homeowners and businesses across the greater metro region. Don't see your city? Call us — we may still be able to help.</p>
+    </div>
+    <div class="areas-grid">
+      <div class="area-chip reveal">Lakewood Heights</div>
+      <div class="area-chip reveal reveal-delay-1">Maplewood</div>
+      <div class="area-chip reveal reveal-delay-2">Crestview</div>
+      <div class="area-chip reveal reveal-delay-3">Riverside Park</div>
+      <div class="area-chip reveal">Elmwood Village</div>
+      <div class="area-chip reveal reveal-delay-1">Northgate</div>
+      <div class="area-chip reveal reveal-delay-2">Sunridge</div>
+      <div class="area-chip reveal reveal-delay-3">Brookhaven</div>
+      <div class="area-chip reveal">Cedar Falls</div>
+      <div class="area-chip reveal reveal-delay-1">Pinecrest</div>
+      <div class="area-chip reveal reveal-delay-2">Westfield</div>
+      <div class="area-chip reveal reveal-delay-3">Harbor View</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER / CONTACT -->
+<footer id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="#hero" class="footer-logo">
+          <svg width="38" height="38" viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9 19 L7 5 L16 14 Z" fill="#FFD700"/>
+            <path d="M9.5 18.5 L8 8 L14 14 Z" fill="rgba(0,0,0,0.35)"/>
+            <path d="M37 19 L39 5 L30 14 Z" fill="#FFD700"/>
+            <path d="M36.5 18.5 L38 8 L32 14 Z" fill="rgba(0,0,0,0.35)"/>
+            <ellipse cx="23" cy="28" rx="17" ry="16" fill="#FFD700"/>
+            <circle cx="16.5" cy="24.5" r="3.4" fill="#1a1a2e"/>
+            <circle cx="29.5" cy="24.5" r="3.4" fill="#1a1a2e"/>
+            <circle cx="17.8" cy="23.2" r="1.1" fill="white"/>
+            <circle cx="30.8" cy="23.2" r="1.1" fill="white"/>
+            <circle cx="10.5" cy="30.5" r="3.8" fill="#e63946" opacity="0.6"/>
+            <circle cx="35.5" cy="30.5" r="3.8" fill="#e63946" opacity="0.6"/>
+            <path d="M19 32.5 Q23 37 27 32.5" stroke="#2a1a00" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0.55"/>
+          </svg>
+          <div class="logo-wordmark">PIKA<em>MONT</em></div>
+        </a>
+        <p class="footer-desc">Your neighborhood electricians. Licensed, insured, and ready 24/7 to power your home or business safely and efficiently.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn" aria-label="Facebook">
+            <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+          <a href="#" class="social-btn" aria-label="Instagram">
+            <svg width="15" height="15" fill="none" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="2"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" stroke="currentColor" stroke-width="2"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </a>
+          <a href="#" class="social-btn" aria-label="X / Twitter">
+            <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href="#" class="social-btn" aria-label="Yelp">
+            <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 01.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12.017 24c6.624 0 11.99-5.367 11.99-11.987C24.007 5.367 18.641.001 12.017.001z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="fcol">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#services">Our Services</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#why">Why Pikamont</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+          <li><a href="#areas">Service Areas</a></li>
+          <li><a href="#request">Get a Quote</a></li>
+        </ul>
+      </div>
+      <div class="fcol">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Panel Upgrades</a></li>
+          <li><a href="#services">EV Chargers</a></li>
+          <li><a href="#services">Smart Home</a></li>
+          <li><a href="#services">Home Rewiring</a></li>
+          <li><a href="#services">Electrical Repairs</a></li>
+          <li><a href="#services">Security Lighting</a></li>
+        </ul>
+      </div>
+      <div class="fcol">
+        <h4>Contact</h4>
+        <ul class="contact-list">
+          <li>
+            <svg width="15" height="15" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.58.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.29 21 3 13.71 3 4.5c0-.55.45-1 1-1H7.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.24 1.01L6.6 10.8z"/></svg>
+            <a href="tel:+15551234567">(555) 123-4567</a>
+          </li>
+          <li>
+            <svg width="15" height="15" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" points="22,6 12,13 2,6"/></svg>
+            <a href="mailto:hello@pikamont.com">hello@pikamont.com</a>
+          </li>
+          <li>
+            <svg width="15" height="15" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="2"/></svg>
+            <span>456 Voltage Ave, Suite 1<br>Lakewood Heights, CA 90210</span>
+          </li>
+          <li>
+            <svg width="15" height="15" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>License #EC-88421-CA</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Pikamont Electrical Services. All rights reserved.</p>
+      <div class="footer-links-row">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Scroll-to-top -->
+<button class="scroll-top" id="scrollTop" aria-label="Back to top">
+  <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M18 15l-6-6-6 6"/></svg>
+</button>
+
+<script>
+  const navbar    = document.getElementById('navbar');
+  const scrollBtn = document.getElementById('scrollTop');
+
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    navbar.classList.toggle('scrolled', y > 60);
+    scrollBtn.classList.toggle('visible', y > 400);
+    updateScrollspy();
+  }, { passive: true });
+
+  scrollBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  const hamburger = document.getElementById('hamburger');
+  const navMobile = document.getElementById('navMobile');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    navMobile.classList.toggle('open');
+  });
+  navMobile.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      navMobile.classList.remove('open');
+    });
+  });
+
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const id = this.getAttribute('href');
+      if (id === '#') return;
+      const target = document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      window.scrollTo({ top: target.offsetTop - navbar.offsetHeight - 8, behavior: 'smooth' });
+    });
+  });
+
+  const sections = document.querySelectorAll('section[id], footer[id]');
+  const allLinks = document.querySelectorAll('.nav-links a, .nav-mobile a');
+  function updateScrollspy() {
+    const threshold = navbar.offsetHeight + 90;
+    let current = '';
+    sections.forEach(sec => {
+      if (sec.offsetTop <= window.scrollY + threshold) current = sec.id;
+    });
+    allLinks.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  }
+
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.10, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => io.observe(el));
+
+  window.addEventListener('load', () => {
+    document.querySelectorAll('#hero .reveal').forEach((el, i) => {
+      setTimeout(() => el.classList.add('visible'), 100 + i * 130);
+    });
+  });
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn  = e.target.querySelector('.btn-submit');
+    const orig = btn.innerHTML;
+    btn.innerHTML = '✅ &nbsp;Request sent! We\'ll call you within the hour.';
+    btn.style.cssText = 'background:#16a34a;color:#fff;cursor:default;';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.innerHTML    = orig;
+      btn.style.cssText = '';
+      btn.disabled     = false;
+      e.target.reset();
+    }, 5000);
+  }
+</script>
+</body>
+</html>
